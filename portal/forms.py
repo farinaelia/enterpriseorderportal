@@ -21,7 +21,7 @@ from datetime import datetime
 
 from . import constants as C
 
-# --------------------------------------------------------- field lists ----
+# field lists
 STEP1_FIELDS = ["order_type", "registration_type"]
 
 STEP2_FIELDS = [
@@ -53,7 +53,7 @@ LINE_TEXT_FIELDS = ["registration_type", "rate_plan", "billing_type",
 LINE_NUM_FIELDS = ["monthly", "num_lines", "contract_months", "device_qty",
                    "device_price", "upfront", "deposit"]
 
-# ------------------------------------------------------------ patterns ----
+# patterns
 RE_BRN = re.compile(r"^\d{12}$")                 # 202601234567
 RE_OLD_BRN = re.compile(r"^[0-9]{5,7}-?[A-Za-z]$")  # 123456-X
 RE_SST = re.compile(r"^[A-Za-z]\d{2}-\d{4}-\d{8}$")  # W10-1234-32000001
@@ -94,7 +94,7 @@ def strip_phone(value):
     return re.sub(r"[\s\-()]", "", value)
 
 
-# ----------------------------------------------------------- order lines ----
+# order lines
 def blank_line(order_type=None, registration_type=None):
     """A new empty subscription line with sensible defaults."""
     plans = C.plans_for(order_type)
@@ -127,7 +127,7 @@ def _parse_lines(form):
     return lines
 
 
-# --------------------------------------------------------------- parsing ----
+# parsing
 def parse_step(step, form):
     """Turn a submitted form into a dict of cleaned strings."""
     if step == 1:
@@ -146,7 +146,7 @@ def parse_step(step, form):
     return {}
 
 
-# ------------------------------------------------------------ validation ----
+# validation
 def validate_step(step, v, order=None):
     """Return {field_name: message}. An empty dict means the step is valid."""
     e = {}
@@ -274,7 +274,7 @@ def _validate_internal(v, e):
         _too_long(v, e, field, label)
 
 
-# --------------------------------------------------------------- loading ----
+# loading
 def load_values(db, order, step):
     """Read a step's saved values from the database (as strings)."""
     if step == 1:
@@ -318,7 +318,7 @@ def _num_str(x):
     return str(int(x)) if float(x) == int(x) else f"{float(x):.2f}"
 
 
-# ---------------------------------------------------------------- saving ----
+# saving
 def split_sections(value):
     """'Subscription Details,Supporting Documents' -> list of known section names."""
     return [x.strip() for x in (value or "").split(",") if x.strip() in C.AMEND_SECTIONS]
@@ -390,7 +390,7 @@ def next_order_number(db, year=None):
     return f"ORD-{year}-{top + 1:05d}"
 
 
-# -------------------------------------------------------- whole-order check ----
+# whole-order check
 def step_errors(db, order):
     """{step: errors} for every data step. Used by the stepper and Submit."""
     fresh = db.execute("SELECT * FROM orders WHERE id = ?", (order["id"],)).fetchone()

@@ -38,7 +38,7 @@
 </div>
 {% endif %}
 
-{# ---------- numbered stepper ---------- #}
+{# numbered stepper #}
 <ol class="wz-steps">
   {% for n, name in C.WIZARD_STEPS %}
   {% set state = 'current' if n == step else ('done' if done[n] else 'todo') %}
@@ -62,7 +62,7 @@
   {% set action_url = url_for('wizard.create') %}
 {% endif %}
 
-{# ---------- the buttons at the bottom of every step ---------- #}
+{# the buttons at the bottom of every step #}
 {% macro footer(show_save=true, next_label='Continue') %}
 <div class="wz-footer">
   <div>

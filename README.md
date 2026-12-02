@@ -72,7 +72,7 @@ portal/
   templates/, static/   HTML, CSS, JavaScript
 tests/                  automated tests (70+)
 docs/                   step-by-step guides for each stage
-Dockerfile, docker-compose.yml, .github/workflows/tests.yml
+Dockerfile, docker-compose.yml
 ```
 
 # Guides

@@ -16,7 +16,7 @@ from . import constants as C
 DT_FORMAT = "%Y-%m-%d %H:%M"
 
 
-# ------------------------------------------------------------ filters ----
+# filters
 def _parse(value):
     if isinstance(value, datetime):
         return value
@@ -100,7 +100,7 @@ def split_csv(value):
     return [x.strip() for x in value.split(",")] if value else []
 
 
-# --------------------------------------------------------- view helpers ----
+# view helpers
 def load_order_bundle(db, order):
     """Gather everything the order detail page needs into one dictionary.
 
@@ -119,7 +119,7 @@ def load_order_bundle(db, order):
         "SELECT * FROM order_events WHERE order_id = ? ORDER BY ts, id", (oid,)
     ).fetchall()
 
-    # --- subscription totals ---
+    # subscription totals
     total_lines = sum(l["num_lines"] for l in lines)
     monthly = sum(l["num_lines"] * l["monthly"] for l in lines)
     upfront = sum(
@@ -128,7 +128,7 @@ def load_order_bundle(db, order):
         for l in lines
     )
 
-    # --- documents: required ones first (uploaded or missing) ---
+    # documents: required ones first (uploaded or missing)
     docs_by_key = {d["doc_key"]: d for d in docs}
     required = C.required_doc_keys(order["customer_type"], order["order_type"])
     doc_rows = []
@@ -141,7 +141,7 @@ def load_order_bundle(db, order):
                                  required=False, file=d))
     required_uploaded = sum(1 for k in required if k in docs_by_key)
 
-    # --- progress bar ---
+    # progress bar
     current = C.STEP_INDEX[order["status"]]
     all_done = order["status"] == "Completed"
     first_event_date = {}
@@ -158,7 +158,7 @@ def load_order_bundle(db, order):
         when = order["created_at"] if name == "Draft" else first_event_date.get(name)
         steps.append(dict(name=name, state=state, date=when))
 
-    # --- resolved amendments (a request followed by a dealer resubmission) ---
+    # resolved amendments (a request followed by a dealer resubmission)
     resolved = []
     pending_request = None
     for e in events:
@@ -187,7 +187,7 @@ def upload_root():
     return current_app.config.get("UPLOAD_FOLDER") or os.path.join(current_app.instance_path, "uploads")
 
 
-# ---------------------------------------------------------- navigation ----
+# navigation
 WORKSPACE_LABEL = {
     "dealer": "Dealer workspace",
     "processor": "Processor workspace",
@@ -231,7 +231,7 @@ def nav_for(user, db):
     ]
 
 
-# ------------------------------------------------------------- wiring ----
+# wiring
 def init_app(app):
     app.jinja_env.filters.update(
         date=fmt_date, time=fmt_time, dt=fmt_datetime, money=fmt_money,

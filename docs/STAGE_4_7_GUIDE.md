@@ -4,10 +4,8 @@ Processors can now review, approve or send orders back for amendment,
 dealers can fix and resubmit, and Admin gets a read-only view with reports. 
 Stage 7 adds Docker so the whole thing can run with one command.
 
-# Updating the project
-Unzip the new files over your project folder and replace anything it asks about. 
-The database tables haven't changed since Stage 3, so there's no need to reset this time. 
-Just run python run.py and go to http://127.0.0.1:8000.
+# Running it
+The database tables are the same as Stage 3, so no reset is needed. Run python run.py and go to http://127.0.0.1:8000.
 
 # Walking through the full workflow
 This takes about ten minutes and touches every role
@@ -24,7 +22,7 @@ click Resubmit order and write short response
 **Processor** actions live in portal/staff.py under the processor blueprint. Each action is a POST route that follows the same pattern: check the order's current status, update it, log an order_events row, then redirect.
 **Amendments** are split between staff.amend and wizard.py. The processor saves the reason, the flagged sections and a due date on the order, and the dealer's wizard reads those to show the message and highlight the right steps.
 **Resubmitting** uses the same wizard.submit route as the first submission. The only difference is that if the order is in Amendment Required, it also needs a written response from the dealer.
-**Admin** is in staff.py too, under its own admin blueprint. It's read-only – it reuses the same templates but without any action buttons.
+**Admin** is in staff.py too, under its own admin blueprint. It's read-only - it reuses the same templates but without any action buttons.
 **The order view** is shared. Each tab is a partial in templates/dealer/_*.html, and dealer, processor and admin all use the same ones, so a change there shows up for everyone.
 
 # Status Rules
@@ -50,10 +48,10 @@ docker compose up --build
 Open http://127.0.0.1:8000. To stop it, press Ctrl+C and then run docker compose down. To wipe the demo data and start fresh, use docker compose down -v followed by docker compose up.
 
 The Docker files:
-* Dockerfile – builds the image: Python 3.12, installs Flask, copies the code in and runs it with gunicorn as a non-root user. /data is a volume, so the database and uploads are kept between restarts.
-* docker-compose.yml – runs the image on port 8000 with a SECRET_KEY and the data volume. The key in there is a placeholder and should be changed.
-* .dockerignore – keeps the virtual environment, git history and local database out of the image.
-* /healthz – a small endpoint Docker uses to check the app is still up.
+* Dockerfile - builds the image: Python 3.12, installs Flask, copies the code in and runs it with gunicorn as a non-root user. /data is a volume, so the database and uploads are kept between restarts.
+* docker-compose.yml - runs the image on port 8000 with a SECRET_KEY and the data volume. The key in there is a placeholder and should be changed.
+* .dockerignore - keeps the virtual environment, git history and local database out of the image.
+* /healthz - a small endpoint Docker uses to check the app is still up.
 
 # Beyond the MVP
 If this were going to become a real system, the next things I'd look at are: 

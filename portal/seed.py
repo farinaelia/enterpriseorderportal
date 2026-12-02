@@ -7,7 +7,7 @@ from .constants import required_doc_keys
 
 PROC = "Farina Elia"
 
-# ---------------------------------------------------------------- users ----
+# users
 USERS = [
     # name, short_name, email, role, team, region, status, last_active
     ("Muhammad Syufaiq", "Syufaiq", "syufaiq@example.com", "dealer", "Partner Channel", "Central", "Active", "2026-03-18 08:52"),
@@ -32,7 +32,7 @@ DOC_DEFAULTS = {
 }
 
 
-# ------------------------------------------------------------- helpers ----
+# helpers
 def line(reg, plan, monthly, n, months, addons="", services="Voice,Data",
          device=None, dqty=0, dprice=0, notes=None, fixed_ip=0):
     """Describe one subscription line item."""
@@ -72,7 +72,7 @@ def std_events(status, dealer, t, ref=None):
     return events
 
 
-# -------------------------------------------------------------- orders ----
+# orders
 def build_orders():
     """Return the list of sample orders (a list of dictionaries)."""
     S, A, D = "Muhammad Syufaiq", "Aina Rahman", "Daniel Wong"
@@ -107,7 +107,7 @@ def build_orders():
             o.update(extra)
         orders.append(o)
 
-    # ---- Syufaiq's orders (the dealer you log in as) ----
+    # Syufaiq's orders (the dealer you log in as)
     add("ORD-2026-00109", "Kirana Health Sdn. Bhd.", S, "Completed",
         "Business Solution", "New Connection", "2026-02-24 09:10",
         "2026-02-26 15:00",
@@ -213,7 +213,7 @@ def build_orders():
         docs=["company_registration", "authorised_rep_id", "authorisation_letter"],
         submissions=0)
 
-    # ---- Other dealers' orders (you will see these as Processor/Admin) ----
+    # Other dealers' orders (you will see these as Processor/Admin)
     add("ORD-2026-00112", "Mutiara Hotels Sdn. Bhd.", A, "Draft",
         "Mobile & Broadband", "New Connection", "2026-03-11 08:30",
         "2026-03-11 09:00",
@@ -305,7 +305,7 @@ def build_orders():
     return orders
 
 
-# ------------------------------------------------------------- loader ----
+# loader
 def load(conn):
     """Insert the users and orders into an empty database."""
     # 1) users

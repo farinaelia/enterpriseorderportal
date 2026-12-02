@@ -34,7 +34,7 @@ LAST_STEP = 6
 EDITABLE = ("Draft", "Amendment Required")
 
 
-# ----------------------------------------------------------- small tools ----
+# small tools
 def _step_from_request():
     try:
         step = int(request.values.get("step", 1))
@@ -116,7 +116,7 @@ def _render_step(db, order, step, values, errors, banner=None):
     return render_template("dealer/wizard.html", **ctx)
 
 
-# ------------------------------------------------------- start / edit ----
+# start / edit
 @bp.route("/new", methods=["GET", "POST"])
 @login_required("dealer")
 def create():
@@ -165,7 +165,7 @@ def edit(order_number):
         values = forms.load_values(db, order, step) if step != 4 and step != 6 else {}
         return _render_step(db, order, step, values, {})
 
-    # ---------------------------------------------------------- POST ----
+    # POST
     action = request.form.get("action", "save")
     values = forms.parse_step(step, request.form)
 
@@ -225,7 +225,7 @@ def _navigate(db, order, step, action):
     return redirect(url_for("wizard.edit", order_number=number, step=step))
 
 
-# ------------------------------------------------------------ documents ----
+# documents
 MAGIC = {
     "pdf": (b"%PDF",),
     "jpg": (b"\xff\xd8\xff",),
@@ -376,7 +376,7 @@ def remove(order_number, doc_id):
     return _back_to_docs(order_number)
 
 
-# --------------------------------------------------------------- submit ----
+# submit
 @bp.route("/<order_number>/submit", methods=["POST"])
 @login_required("dealer")
 def submit(order_number):

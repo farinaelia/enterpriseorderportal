@@ -39,7 +39,7 @@ def now_str():
     return datetime.now().strftime("%Y-%m-%d %H:%M")
 
 
-# ----------------------------------------------------------- shared tools ----
+# shared tools
 def _order_or_404(order_number, include_drafts=False):
     """Staff can open any submitted order. Drafts belong to the dealer."""
     row = get_db().execute(LIST_SQL + " WHERE o.order_number = ?", (order_number,)).fetchone()
@@ -120,7 +120,7 @@ def next_reference_id(db):
     return f"REF-MVP-{top + 1}"
 
 
-# ================================================================ PROCESSOR ====
+# PROCESSOR
 @processor.route("")
 @login_required("processor")
 def dashboard():
@@ -288,7 +288,7 @@ def help():
     return render_template("staff/processor_help.html", active="help")
 
 
-# ==================================================================== ADMIN ====
+# ADMIN
 @admin.route("")
 @login_required("admin")
 def overview():

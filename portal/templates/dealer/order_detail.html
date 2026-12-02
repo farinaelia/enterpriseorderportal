@@ -9,7 +9,7 @@
   <b>{{ order.order_number }}</b>
 </nav>
 
-{# ---------- amendment banner (only when the order was returned) ---------- #}
+{# amendment banner (only when the order was returned) #}
 {% if order.status == 'Amendment Required' %}
 <div class="amend-banner">
   <span class="amend-icon">{{ icon('alert', 20) }}</span>
@@ -32,7 +32,7 @@
 </div>
 {% endif %}
 
-{# ---------- header card with progress bar ---------- #}
+{# header card with progress bar #}
 <section class="card order-head">
   <div class="order-head-top">
     <div>
@@ -68,7 +68,7 @@
   {% include "dealer/_progress.html" %}
 </section>
 
-{# ---------- tabs + side column ---------- #}
+{# tabs + side column #}
 {% set tabs = [('overview', 'Overview'), ('customer', 'Customer Information'),
                ('subscription', 'Subscription Details'), ('documents', 'Documents'),
                ('activity', 'Activity History')] %}
@@ -111,7 +111,7 @@
   </div>
 
   <aside class="detail-side">
-    {# ---- What happens next? ---- #}
+    {# What happens next? #}
     <section class="card">
       <div class="card-head side-head">{{ icon('compass', 15) }} <h2>What happens next?</h2></div>
       <div class="card-body">
@@ -140,7 +140,7 @@
       </div>
     </section>
 
-    {# ---- At a glance ---- #}
+    {# At a glance #}
     <section class="card">
       <div class="card-head"><h2>At a glance</h2></div>
       <div class="card-body glance">
@@ -153,7 +153,7 @@
       </div>
     </section>
 
-    {# ---- Resolved amendments ---- #}
+    {# Resolved amendments #}
     {% if b.resolved %}
     <section class="card">
       <div class="card-head side-head ok">{{ icon('check-circle', 15) }} <h2>Resolved amendments</h2></div>

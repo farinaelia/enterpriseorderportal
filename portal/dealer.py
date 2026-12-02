@@ -35,7 +35,7 @@ def _my_order_or_404(order_number):
     return order
 
 
-# ----------------------------------------------------------- dashboard ----
+# dashboard
 @bp.route("")
 @login_required("dealer")
 def dashboard():
@@ -70,7 +70,7 @@ def dashboard():
     )
 
 
-# ----------------------------------------------------------- My Orders ----
+# My Orders
 @bp.route("/orders")
 @login_required("dealer")
 def orders():
@@ -120,7 +120,7 @@ def search():
     return redirect(url_for("dealer.orders", q=request.args.get("q", "")))
 
 
-# --------------------------------------------------------- order detail ----
+# order detail
 @bp.route("/orders/<order_number>")
 @login_required("dealer")
 def order_detail(order_number):
@@ -135,7 +135,7 @@ def order_detail(order_number):
     )
 
 
-# ------------------------------------------------- document preview ----
+# document preview
 MIME = {"pdf": "application/pdf", "jpg": "image/jpeg", "jpeg": "image/jpeg",
         "png": "image/png",
         "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
@@ -160,7 +160,7 @@ def document_preview(order_number, doc_id):
     return response
 
 
-# ----------------------------------------------------------------- help ----
+# help
 @bp.route("/help")
 @login_required("dealer")
 def help():

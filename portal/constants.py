@@ -4,7 +4,7 @@ When a rule changes (for example a new document type or a new rate plan), you
 change it here and every page and form picks it up.
 """
 
-# ---- Order statuses -------------------------------------------------------
+# Order statuses
 STATUSES = [
     "Draft",
     "Submitted",
@@ -35,10 +35,10 @@ LOCKED_STATUSES = {"Submitted", "Under Review", "Approved", "Completed"}
 DEALER_NEXT_ACTION = {
     "Draft": "Complete and submit",
     "Submitted": "Awaiting review",
-    "Under Review": "No action — in review",
+    "Under Review": "No action (in review)",
     "Amendment Required": "Edit and resubmit",
     "Approved": "Awaiting completion",
-    "Completed": "None — completed",
+    "Completed": "None (completed)",
 }
 
 # What the "What happens next?" card says for each status.
@@ -54,7 +54,7 @@ WHAT_HAPPENS_NEXT = {
     "Completed": "This order has completed the MVP processing workflow.",
 }
 
-# ---- Order types ----------------------------------------------------------
+# Order types
 ORDER_TYPES = [
     "Mobile & Broadband",
     "IoT",
@@ -87,14 +87,14 @@ REGISTRATION_TYPES = [
     "Other",
 ]
 
-# ---- Customer ---------------------------------------------------------------
+# Customer
 CUSTOMER_TYPES = ["Corporate Account", "Corporate Individual"]
 CUSTOMER_TYPE_INFO = {
     "Corporate Account": ("building", "A registered company with an authorised primary contact"),
     "Corporate Individual": ("user", "An individual subscribing under a company arrangement"),
 }
 
-# ---- Subscription lines -----------------------------------------------------
+# Subscription lines
 # Monthly price per line (RM). Used to pre-fill the "Monthly Commitment" box.
 RATE_PLANS = {
     "Business Essential": 68,
@@ -124,13 +124,13 @@ ADDONS = ["Extra Data 20GB", "Roaming Pack", "Cloud Backup", "Static Voice Line"
 SERVICES = ["Voice", "Data", "SMS", "VPN Access", "Priority Support"]
 DEVICE_MODELS = ["Generic 5G Phone A", "Generic 5G Phone B", "IoT Tracker Module", "Managed Gateway Unit"]
 
-# ---- Internal details (step 5) --------------------------------------------
+# Internal details (step 5)
 CHANNELS = ["Partner", "Direct", "Online"]
 REGIONS = ["Central", "Northern", "Southern", "Eastern", "Sabah", "Sarawak"]
 CUSTOMER_CATEGORIES = ["SME", "Mid-Market", "Large Enterprise", "Government"]
 ACCOUNT_MANAGERS = ["Account Manager A", "Account Manager B", "Account Manager C"]
 
-# ---- The wizard -------------------------------------------------------------
+# The wizard
 WIZARD_STEPS = [
     (1, "Order Type"),
     (2, "Customer Information"),
@@ -140,7 +140,7 @@ WIZARD_STEPS = [
     (6, "Review and Submit"),
 ]
 
-# ---- Supporting documents -------------------------------------------------
+# Supporting documents
 # (key, label). The key is what we store in the database.
 DOC_TYPES = [
     ("company_registration", "Company Registration Document"),
@@ -189,7 +189,7 @@ def required_doc_keys(customer_type, order_type):
     return required
 
 
-# ---- Amendments (Stage 4/5) -------------------------------------------------
+# Amendments (Stage 4/5)
 AMEND_CATEGORIES = [
     "Customer Information Issue",
     "Subscription Detail Issue",
